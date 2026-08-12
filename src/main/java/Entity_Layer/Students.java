@@ -29,5 +29,8 @@ public class Students {
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
+    @Column(nullable = false)
+    private Integer level;
+
     private LocalDate enrollmentDate;
 }

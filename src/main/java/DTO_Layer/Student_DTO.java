@@ -1,7 +1,10 @@
 package DTO_Layer;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -26,6 +29,11 @@ public class Student_DTO {
     @NotBlank(message = "Email is required")
     @Email(message = "Email must be valid")
     private String email;
+
+    @NotNull(message = "Level is required")
+    @Min(value = 1, message = "Level must be between 1 and 5")
+    @Max(value = 5, message = "Level must be between 1 and 5")
+    private Integer level;
 
     private LocalDate enrollmentDate;
 }

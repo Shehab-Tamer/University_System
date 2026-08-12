@@ -2,6 +2,8 @@ package Service_Layer;
 
 import DTO_Layer.Student_DTO;
 import Entity_Layer.Students;
+import Exception_Layer.DuplicateEmail;
+import Exception_Layer.ResourceNotFound;
 import Mapper_Layer.Student_Mapper;
 import Repository_Layer.Student_Repository;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +23,7 @@ public class Student_ServiceImpl implements Student_Service {
     @Override
     public Student_DTO create(Student_DTO studentDTO) {
         if (studentRepository.existsByEmail(studentDTO.getEmail())) {
-            throw new RuntimeException("A student with this email already exists");
+            throw new DuplicateEmail("A student with this email already exists: " + studentDTO.getEmail());
         }
         Students student = studentMapper.toEntity(studentDTO);
         return studentMapper.toDto(studentRepository.save(student));
@@ -31,7 +33,7 @@ public class Student_ServiceImpl implements Student_Service {
     @Transactional(readOnly = true)
     public Student_DTO getById(Long id) {
         Students student = studentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Student not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFound("Student not found with id: " + id));
         return studentMapper.toDto(student);
     }
 
@@ -44,11 +46,18 @@ public class Student_ServiceImpl implements Student_Service {
     @Override
     public Student_DTO update(Long id, Student_DTO studentDTO) {
         Students existing = studentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Student not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFound("Student not found with id: " + id));
+
+        // If the email is changing, make sure the new one isn't already taken by someone else
+        if (!existing.getEmail().equalsIgnoreCase(studentDTO.getEmail())
+                && studentRepository.existsByEmail(studentDTO.getEmail())) {
+            throw new DuplicateEmail ("A student with this email already exists: " + studentDTO.getEmail());
+        }
 
         existing.setFirstName(studentDTO.getFirstName());
         existing.setLastName(studentDTO.getLastName());
         existing.setEmail(studentDTO.getEmail());
+        existing.setLevel(studentDTO.getLevel());
         existing.setEnrollmentDate(studentDTO.getEnrollmentDate());
 
         return studentMapper.toDto(studentRepository.save(existing));
@@ -57,7 +66,7 @@ public class Student_ServiceImpl implements Student_Service {
     @Override
     public void delete(Long id) {
         if (!studentRepository.existsById(id)) {
-            throw new RuntimeException("Student not found with id: " + id);
+            throw new ResourceNotFound("Student not found with id: " + id);
         }
         studentRepository.deleteById(id);
     }

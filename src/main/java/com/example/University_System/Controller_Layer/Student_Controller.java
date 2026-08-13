@@ -1,7 +1,7 @@
-package Controller_Layer;
+package com.example.University_System.Controller_Layer;
 
-import DTO_Layer.Student_DTO;
-import Service_Layer.Student_Service;
+import com.example.University_System.DTO_Layer.Student_DTO;
+import com.example.University_System.Service_Layer.Student_Service;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

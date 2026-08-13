@@ -1,7 +1,7 @@
-package Mapper_Layer;
+package com.example.University_System.Mapper_Layer;
 
-import DTO_Layer.Student_DTO;
-import Entity_Layer.Students;
+import com.example.University_System.DTO_Layer.Student_DTO;
+import com.example.University_System.Entity_Layer.Students;
 import org.mapstruct.Mapper;
 import org.mapstruct.ReportingPolicy;
 

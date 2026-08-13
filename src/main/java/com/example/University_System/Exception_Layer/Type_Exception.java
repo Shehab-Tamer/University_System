@@ -1,4 +1,4 @@
-package Exception_Layer;
+package com.example.University_System.Exception_Layer;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

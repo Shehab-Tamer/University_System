@@ -1,11 +1,11 @@
-package Service_Layer;
+package com.example.University_System.Service_Layer;
 
-import DTO_Layer.Student_DTO;
-import Entity_Layer.Students;
-import Exception_Layer.DuplicateEmail;
-import Exception_Layer.ResourceNotFound;
-import Mapper_Layer.Student_Mapper;
-import Repository_Layer.Student_Repository;
+import com.example.University_System.DTO_Layer.Student_DTO;
+import com.example.University_System.Entity_Layer.Students;
+import com.example.University_System.Exception_Layer.DuplicateEmail;
+import com.example.University_System.Exception_Layer.ResourceNotFound;
+import com.example.University_System.Mapper_Layer.Student_Mapper;
+import com.example.University_System.Repository_Layer.Student_Repository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

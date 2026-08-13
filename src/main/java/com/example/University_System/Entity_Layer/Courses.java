@@ -1,4 +1,4 @@
-package Entity_Layer;
+package com.example.University_System.Entity_Layer;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

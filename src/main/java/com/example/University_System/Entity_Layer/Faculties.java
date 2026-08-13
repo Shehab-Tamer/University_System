@@ -1,4 +1,4 @@
-package Entity_Layer;
+package com.example.University_System.Entity_Layer;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -6,15 +6,16 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
-@Table(name = "students")
+@Table(name = "faculties")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Students {
+public class Faculties {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,8 +30,10 @@ public class Students {
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
-    @Column(nullable = false)
-    private Integer level;
+    @Column(length = 100)
+    private String department;
 
-    private LocalDate enrollmentDate;
+    @Builder.Default
+    @OneToMany(mappedBy = "faculty", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Courses> courses = new ArrayList<>();
 }

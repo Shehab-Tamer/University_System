@@ -1,4 +1,4 @@
-package DTO_Layer;
+package com.example.University_System.DTO_Layer;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;

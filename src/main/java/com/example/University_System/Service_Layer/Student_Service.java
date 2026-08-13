@@ -1,6 +1,6 @@
-package Service_Layer;
+package com.example.University_System.Service_Layer;
 
-import DTO_Layer.Student_DTO;
+import com.example.University_System.DTO_Layer.Student_DTO;
 import java.util.List;
 
 public interface Student_Service {

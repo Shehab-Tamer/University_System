@@ -1,6 +1,6 @@
-package Repository_Layer;
+package com.example.University_System.Repository_Layer;
 
-import Entity_Layer.Grades;;
+import com.example.University_System.Entity_Layer.Grades;;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

@@ -1,7 +1,7 @@
-package Repository_Layer;
+package com.example.University_System.Repository_Layer;
 
 
-import Entity_Layer.Courses;
+import com.example.University_System.Entity_Layer.Courses;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

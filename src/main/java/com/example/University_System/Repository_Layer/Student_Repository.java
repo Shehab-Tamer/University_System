@@ -1,6 +1,6 @@
-package Repository_Layer;
+package com.example.University_System.Repository_Layer;
 
-import Entity_Layer.Students;
+import com.example.University_System.Entity_Layer.Students;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
